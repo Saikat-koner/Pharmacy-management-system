@@ -1,21 +1,606 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PharmaCare - Pharmacy Management System</title>
-    <meta name="description" content="A comprehensive pharmacy management system featuring customer browsing, store location maps, customer email enquiries, inventory tracking, therapeutic categories, and POS billing." />
-    <meta property="og:title" content="PharmaCare - Pharmacy Management System" />
-    <meta property="og:description" content="A comprehensive pharmacy management system featuring customer browsing, store location maps, customer email enquiries, inventory tracking, therapeutic categories, and POS billing." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-emerald-50/40 text-slate-800 antialiased font-sans selection:bg-emerald-100 selection:text-emerald-900">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy Management System — PharmaCare</title>
+  <meta name="description" content="PharmaCare Pharmacy Management System for viewing medicines, therapeutic categories, billing orders, store locations, and customer enquiries." />
+  <meta property="og:title" content="Pharmacy Management System — PharmaCare" />
+  <meta property="og:description" content="View available medicines, therapeutic categories, counter billing forms, store locations, and send pharmacy enquiries." />
+  <meta property="og:type" content="website" />
 
+  <!-- Google Fonts: Lora (Headings), DM Sans (Body), JetBrains Mono (Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- External Stylesheet (Pure CSS) -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body id="top">
+
+  <!-- ===================== HEADER & NAVIGATION ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Brand Wordmark with Simple Inline SVG Icon -->
+      <a href="#top" class="brand">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <rect width="26" height="26" rx="6" fill="#1b6b4a" />
+          <rect x="11" y="5" width="4" height="16" rx="1" fill="#ffffff" />
+          <rect x="5" y="11" width="16" height="4" rx="1" fill="#ffffff" />
+        </svg>
+        <span>PharmaCare</span>
+      </a>
+
+      <!-- Main Navigation Links -->
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#medicines">Medicines</a>
+        <a href="#billing">Billing</a>
+        <a href="#locations">Locations</a>
+      </nav>
+
+      <!-- Single Primary Action -->
+      <a href="#enquiry" class="btn btn-primary">Send Enquiry</a>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main>
+
+    <!-- 1. HOME / INTRODUCTION SECTION -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="hero-meta">Licensed Retail Pharmacy &middot; Drug License 20B/44910 &middot; Open 24x7</p>
+            <h1>Simple, Reliable Pharmacy Management</h1>
+            <p>
+              Welcome to <strong>PharmaCare Pharmacy Management System</strong>. Customers can check
+              medicine availability, browse therapeutic categories, locate nearby dispensary branches,
+              and send medicine enquiries. Pharmacy staff can manage inventory records and prepare
+              counter bills cleanly from one place.
+            </p>
+            <div class="hero-actions">
+              <a href="#medicines" class="btn btn-primary">View Medicine Stock</a>
+              <a href="#billing" class="btn btn-secondary">Create Customer Bill</a>
+            </div>
+          </div>
+
+          <figure class="hero-figure">
+            <img
+              src="/images/pharmacy-counter.jpg"
+              alt="Clean sunlit PharmaCare pharmacy dispensary counter and organized medicine shelves"
+            />
+            <figcaption>PharmaCare Main Dispensary Counter — Health Avenue Branch</figcaption>
+          </figure>
+        </div>
+
+        <!-- Quick Pharmacy Overview Numbers -->
+        <div class="summary-strip" aria-label="Pharmacy Overview">
+          <div class="summary-item">
+            <strong>6</strong>
+            <span>Therapeutic Categories</span>
+          </div>
+          <div class="summary-item">
+            <strong>8</strong>
+            <span>Listed Essential Medicines</span>
+          </div>
+          <div class="summary-item">
+            <strong>3</strong>
+            <span>City Dispensary Branches</span>
+          </div>
+          <div class="summary-item">
+            <strong>24x7</strong>
+            <span>Emergency Medicine Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THERAPEUTIC CATEGORIES SECTION -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Medicine Classification</p>
+          <h2>Therapeutic Categories</h2>
+          <p>
+            Our dispensary organizes all stock into standard medical categories so customers and
+            pharmacists can find the right treatment quickly.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>1. Analgesics &amp; Fever Relief</h3>
+            <p>Everyday relief for fever, headaches, and body aches.</p>
+            <ul class="simple-list">
+              <li>Paracetamol (Dolo 650)</li>
+              <li>Ibuprofen Tablets</li>
+              <li>Pain Relief Topical Gel</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>2. Antibiotics</h3>
+            <p>Prescription medicines used to treat bacterial infections.</p>
+            <ul class="simple-list">
+              <li>Amoxicillin + Clavulanic Acid</li>
+              <li>Azithromycin 500mg</li>
+              <li>Cefixime Tablets</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>3. Antacids &amp; Digestive Care</h3>
+            <p>Relief from acidity, heartburn, and indigestion.</p>
+            <ul class="simple-list">
+              <li>Pantoprazole + Domperidone</li>
+              <li>Oral Rehydration Salts (ORS)</li>
+              <li>Liquid Antacid Suspension</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>4. Allergy &amp; Cold Care</h3>
+            <p>Non-drowsy antihistamines and cough syrups for seasonal relief.</p>
+            <ul class="simple-list">
+              <li>Fexofenadine 120mg</li>
+              <li>Cetirizine 10mg</li>
+              <li>Herbal Cough Syrup</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>5. Cardiac &amp; Diabetes Care</h3>
+            <p>Regular chronic care medicines stored under strict temperature checks.</p>
+            <ul class="simple-list">
+              <li>Metformin + Glimepiride</li>
+              <li>Amlodipine 5mg</li>
+              <li>Blood Glucose Test Strips</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>6. Vitamins &amp; First Aid</h3>
+            <p>Daily nutritional supplements and wound care essentials.</p>
+            <ul class="simple-list">
+              <li>Vitamin C &amp; Zinc Tablets</li>
+              <li>Vitamin D3 Capsules</li>
+              <li>Antiseptic Liquid &amp; Bandages</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEDICINE INVENTORY TABLE SECTION -->
+    <section id="medicines" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Current Stock Register</p>
+          <h2>Medicine Inventory</h2>
+          <p>
+            Live reference table of available medicines, batch numbers, expiry dates, unit prices,
+            and current shelf stock status.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>PharmaCare Dispensary Medicine Stock List (Prices in INR)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Code</th>
+                <th scope="col">Medicine Name</th>
+                <th scope="col">Category</th>
+                <th scope="col">Batch No.</th>
+                <th scope="col">Expiry</th>
+                <th scope="col">Price (&#8377;)</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">MED-101</td>
+                <td><strong>Dolo 650</strong> <br /><small>Paracetamol 650mg Tablet</small></td>
+                <td>Analgesics</td>
+                <td class="num">DL-8849</td>
+                <td class="num">2027-08</td>
+                <td class="num">2.15</td>
+                <td class="num">140</td>
+                <td class="status-ok">In Stock</td>
+              </tr>
+              <tr>
+                <td class="num">MED-102</td>
+                <td><strong>Augmentin 625 Duo</strong> <br /><small>Amoxicillin + Clavulanic Acid</small></td>
+                <td>Antibiotics</td>
+                <td class="num">AUG-4921</td>
+                <td class="num">2027-02</td>
+                <td class="num">18.50</td>
+                <td class="num">38</td>
+                <td class="status-ok">In Stock</td>
+              </tr>
+              <tr>
+                <td class="num">MED-103</td>
+                <td><strong>Pan-D</strong> <br /><small>Pantoprazole 40mg Capsule</small></td>
+                <td>Antacids</td>
+                <td class="num">PND-9012</td>
+                <td class="num">2027-04</td>
+                <td class="num">14.20</td>
+                <td class="num">85</td>
+                <td class="status-ok">In Stock</td>
+              </tr>
+              <tr>
+                <td class="num">MED-104</td>
+                <td><strong>Allegra 120</strong> <br /><small>Fexofenadine 120mg Tablet</small></td>
+                <td>Allergy Care</td>
+                <td class="num">ALG-3310</td>
+                <td class="num">2027-06</td>
+                <td class="num">21.00</td>
+                <td class="num">12</td>
+                <td class="status-low">Low Stock</td>
+              </tr>
+              <tr>
+                <td class="num">MED-105</td>
+                <td><strong>Glycomet-GP 1</strong> <br /><small>Glimepiride + Metformin</small></td>
+                <td>Diabetes Care</td>
+                <td class="num">GLY-7720</td>
+                <td class="num">2027-09</td>
+                <td class="num">9.80</td>
+                <td class="num">64</td>
+                <td class="status-ok">In Stock</td>
+              </tr>
+              <tr>
+                <td class="num">MED-106</td>
+                <td><strong>Limcee 500mg</strong> <br /><small>Vitamin C Chewable Tablet</small></td>
+                <td>Vitamins</td>
+                <td class="num">LMC-5104</td>
+                <td class="num">2028-01</td>
+                <td class="num">1.80</td>
+                <td class="num">210</td>
+                <td class="status-ok">In Stock</td>
+              </tr>
+              <tr>
+                <td class="num">MED-107</td>
+                <td><strong>Azithral 500</strong> <br /><small>Azithromycin 500mg Tablet</small></td>
+                <td>Antibiotics</td>
+                <td class="num">AZT-1198</td>
+                <td class="num">2027-05</td>
+                <td class="num">24.00</td>
+                <td class="num">8</td>
+                <td class="status-low">Low Stock</td>
+              </tr>
+              <tr>
+                <td class="num">MED-108</td>
+                <td><strong>Betadine Solution</strong> <br /><small>Povidone-Iodine 100ml</small></td>
+                <td>First Aid</td>
+                <td class="num">BTD-6021</td>
+                <td class="num">2027-11</td>
+                <td class="num">115.00</td>
+                <td class="num">0</td>
+                <td class="status-out">Out of Stock</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="6">Total Active Stock Units Across Shelves</td>
+                <td class="num" colspan="2">557 units</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Admin Panel (Pure HTML5 <details> Element) -->
+        <details class="details-box">
+          <summary>Admin Desk: Add New Medicine Entry Form</summary>
+          <div class="details-content">
+            <form action="#medicine-added" method="get">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="new-med-name">Medicine Brand Name *</label>
+                  <input type="text" id="new-med-name" name="med_name" placeholder="e.g. Crocin Advance" required />
+                </div>
+                <div class="form-group">
+                  <label for="new-med-cat">Therapeutic Category *</label>
+                  <select id="new-med-cat" name="med_category" required>
+                    <option value="">-- Select Category --</option>
+                    <option value="Analgesics">Analgesics &amp; Fever Relief</option>
+                    <option value="Antibiotics">Antibiotics</option>
+                    <option value="Antacids">Antacids &amp; Digestive Care</option>
+                    <option value="Allergy">Allergy &amp; Cold Care</option>
+                    <option value="Cardiac">Cardiac &amp; Diabetes Care</option>
+                    <option value="Vitamins">Vitamins &amp; First Aid</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="new-med-price">Unit Price (&#8377;) *</label>
+                  <input type="number" id="new-med-price" name="med_price" min="1" step="0.01" placeholder="e.g. 15.00" required />
+                </div>
+                <div class="form-group">
+                  <label for="new-med-qty">Stock Quantity *</label>
+                  <input type="number" id="new-med-qty" name="med_qty" min="1" max="5000" placeholder="e.g. 100" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="new-med-batch">Batch Number *</label>
+                  <input type="text" id="new-med-batch" name="med_batch" placeholder="e.g. CRC-2091" required />
+                </div>
+                <div class="form-group">
+                  <label for="new-med-exp">Expiry Date *</label>
+                  <input type="date" id="new-med-exp" name="med_expiry" required />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Medicine Entry</button>
+                <button type="reset" class="btn btn-secondary">Clear Form</button>
+              </div>
+            </form>
+
+            <div id="medicine-added" class="confirm-banner" role="status">
+              <strong>Medicine Form Validated</strong>
+              <p>The new medicine entry passed HTML5 form validation and is ready for inventory logging.</p>
+              <a href="#medicines">Close message</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. CUSTOMER BILLING COUNTER FORM -->
+    <section id="billing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Counter Billing</p>
+          <h2>New Medicine Bill Form</h2>
+          <p>
+            Fill out the customer details and select the required medicine to prepare a pharmacy
+            sales bill.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="form-box">
+            <form action="#bill-confirmed" method="get">
+              <fieldset>
+                <legend>Customer Information</legend>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="cust-name">Customer / Patient Name *</label>
+                    <input type="text" id="cust-name" name="customer_name" placeholder="e.g. Rahul Sharma" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="cust-phone">Mobile Number *</label>
+                    <input type="tel" id="cust-phone" name="customer_phone" placeholder="e.g. 9876543210" required />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Medicine Order Details</legend>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="bill-med">Select Medicine *</label>
+                    <select id="bill-med" name="medicine" required>
+                      <option value="">-- Choose Medicine --</option>
+                      <option value="dolo">Dolo 650 — &#8377;2.15 / tablet</option>
+                      <option value="augmentin">Augmentin 625 Duo — &#8377;18.50 / tablet</option>
+                      <option value="pand">Pan-D — &#8377;14.20 / capsule</option>
+                      <option value="allegra">Allegra 120 — &#8377;21.00 / tablet</option>
+                      <option value="glycomet">Glycomet-GP 1 — &#8377;9.80 / tablet</option>
+                      <option value="limcee">Limcee 500mg — &#8377;1.80 / tablet</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="bill-qty">Quantity (Units) *</label>
+                    <input type="number" id="bill-qty" name="quantity" min="1" max="100" value="10" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Payment Mode *</label>
+                  <div class="radio-group">
+                    <label class="radio-label">
+                      <input type="radio" name="payment" value="Cash" checked /> Cash
+                    </label>
+                    <label class="radio-label">
+                      <input type="radio" name="payment" value="UPI" /> UPI / QR
+                    </label>
+                    <label class="radio-label">
+                      <input type="radio" name="payment" value="Card" /> Debit / Credit Card
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Generate Bill</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+              </div>
+            </form>
+
+            <div id="bill-confirmed" class="confirm-banner" role="status">
+              <strong>Bill Request Confirmed</strong>
+              <p>Customer billing details have been validated and queued at Counter #1 for receipt printing.</p>
+              <a href="#billing">Dismiss</a>
+            </div>
+          </div>
+
+          <aside class="info-aside" aria-label="Billing Guidelines">
+            <h3>Billing &amp; Prescription Rules</h3>
+            <ol>
+              <li>Always verify the medicine batch number and expiry date before dispensing.</li>
+              <li>Schedule H antibiotics require a valid registered doctor&rsquo;s prescription.</li>
+              <li>Standard 5% <abbr title="Goods and Services Tax">GST</abbr> applies to all retail medicines.</li>
+              <li>Refrigerated medicines like insulin are packed in cold-chain pouches.</li>
+            </ol>
+            <div class="note-box">
+              <strong>Need Help at Counter?</strong><br />
+              Call Chief Pharmacist Desk: <a href="tel:+919876543210">+91 98765 43210</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STORE LOCATIONS & MAP IFRAME SECTION -->
+    <section id="locations" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Store Directory</p>
+          <h2>Pharmacy Locations &amp; Map</h2>
+          <p>
+            Visit any of our three licensed branches for genuine medicines and pharmacist guidance.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Main Dispensary</h3>
+            <p>42, Health Avenue, Near Central Park, City Center</p>
+            <div class="branch-meta">
+              Hours: Open 24x7<br />
+              Phone: <a href="tel:+919876543210">+91 98765 43210</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>City Hospital Gate Branch</h3>
+            <p>Shop 4, Medical Complex, Opposite City General Hospital</p>
+            <div class="branch-meta">
+              Hours: Open 24x7<br />
+              Phone: <a href="tel:+919876543211">+91 98765 43211</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Station Road Outlet</h3>
+            <p>18, Railway Station Road, Green Market Square</p>
+            <div class="branch-meta">
+              Hours: 8:00 AM &ndash; 10:00 PM<br />
+              Phone: <a href="tel:+919876543212">+91 98765 43212</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Embedded Store Map using HTML <iframe> -->
+        <iframe
+          src="/map.html"
+          title="PharmaCare Pharmacy Branch Locations Map"
+          class="map-frame"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER ENQUIRY & CARE GUIDELINES SECTION -->
+    <section id="enquiry" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Patient Support</p>
+          <h2>Send a Medicine Enquiry</h2>
+          <p>
+            Looking for a specific medicine or prescription refill? Send us a quick message and our
+            pharmacist will respond by email or phone.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="form-box">
+            <form action="#enquiry-sent" method="get">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="enq-name">Your Name *</label>
+                  <input type="text" id="enq-name" name="name" placeholder="Enter your full name" required />
+                </div>
+                <div class="form-group">
+                  <label for="enq-email">Email Address *</label>
+                  <input type="email" id="enq-email" name="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="enq-topic">Enquiry Type *</label>
+                <select id="enq-topic" name="topic" required>
+                  <option value="availability">Check Medicine Availability</option>
+                  <option value="refill">Prescription Refill</option>
+                  <option value="delivery">Home Delivery Request</option>
+                  <option value="advice">General Pharmacist Question</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="enq-message">Medicine Name &amp; Message *</label>
+                <textarea id="enq-message" name="message" rows="4" placeholder="Write the medicine name, strength, and quantity you need..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Send Enquiry</button>
+                <button type="reset" class="btn btn-secondary">Clear</button>
+              </div>
+            </form>
+
+            <div id="enquiry-sent" class="confirm-banner" role="status">
+              <strong>Enquiry Submitted</strong>
+              <p>Thank you. Your medicine enquiry has been received by our dispensary desk.</p>
+              <a href="#enquiry">Close message</a>
+            </div>
+          </div>
+
+          <aside class="info-aside" aria-label="Patient Medicine Storage Tips">
+            <h3>Medicine Safety &amp; FAQ</h3>
+
+            <details class="details-box" open>
+              <summary>How should medicines be stored at home?</summary>
+              <div class="details-content">
+                <p>Keep tablets in a cool, dry place below 25&deg;C away from direct sunlight and bathroom moisture.</p>
+              </div>
+            </details>
+
+            <details class="details-box">
+              <summary>Do you offer 24x7 emergency dispensing?</summary>
+              <div class="details-content">
+                <p>Yes, both our Main Dispensary and City Hospital Gate branches stay open 24 hours a day.</p>
+              </div>
+            </details>
+
+            <details class="details-box">
+              <summary>Can I email my prescription query?</summary>
+              <div class="details-content">
+                <p>Yes, send details via this form or write to <a href="mailto:care@pharmacare.org">care@pharmacare.org</a>.</p>
+              </div>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PharmaCare Pharmacy Management System</strong> &middot; Licensed Chemists &amp; Druggists
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#medicines">Medicines</a>
+        <a href="#billing">Billing</a>
+        <a href="#locations">Locations</a>
+        <a href="mailto:care@pharmacare.org">care@pharmacare.org</a>
+        <a href="#top">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
